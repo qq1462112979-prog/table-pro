@@ -1,0 +1,22 @@
+{
+  "name": "table-pro",
+  "version": "0.1.0",
+  "description": "Decoupled table layout, synced sticky header without selection glitches, and integrated indented list table rendering for Obsidian.",
+  "main": "main.js",
+  "license": "MIT",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc -noEmit -skipLibCheck",
+    "test": "node tests/run-tests.mjs",
+    "sync": "node scripts/sync-to-vault.mjs"
+  },
+  "devDependencies": {
+    "@codemirror/state": "^6.5.0",
+    "@codemirror/view": "^6.35.0",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "obsidian": "latest",
+    "typescript": "^5.6.0"
+  }
+}

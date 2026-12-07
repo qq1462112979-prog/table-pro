@@ -1,0 +1,448 @@
+/* =========================================================
+   Table Pro 插件样式
+   1. 排版与行高统一
+   ========================================================= */
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper .cm-editor .cm-content,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper .cm-line {
+  font-family: var(--font-text) !important;
+  font-size: var(--font-text-size) !important;
+  line-height: var(--tp-line-height, 1.5) !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.markdown-rendered td,
+.markdown-rendered th,
+.tp-nested-table td,
+.tp-nested-table th,
+.tp-sticky-table th:not(:has(> .table-cell-wrapper)) {
+  padding: var(--tp-padding-v, 6px) var(--tp-padding-h, 10px) !important;
+  line-height: var(--tp-line-height, 1.5) !important;
+}
+
+/* Live Preview 原生表格的单元格内边距必须加在 .table-cell-wrapper 上，
+   th/td 本体保持 padding: 0，否则会向右挤偏 .table-col-drag-handle 并产生双倍内边距 */
+.markdown-source-view.mod-cm6 .cm-table-widget th,
+.markdown-source-view.mod-cm6 .cm-table-widget td,
+.cm-table-widget .tp-sticky-table th {
+  padding: 0 !important;
+  line-height: var(--tp-line-height, 1.5) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper {
+  padding: var(--tp-padding-v, 6px) var(--tp-padding-h, 10px) !important;
+  line-height: var(--tp-line-height, 1.5) !important;
+}
+
+/* =========================================================
+   2. 渲染区域与表格本体解耦（完全保留原生 16px 拖拽与外侧按钮槽位）
+   ========================================================= */
+.markdown-source-view.mod-cm6 .cm-content > .cm-table-widget {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: calc(100% + 2 * var(--table-drag-handle-size, 16px)) !important;
+  height: auto !important;
+  max-height: none !important;
+  margin-left: calc(-1 * var(--table-drag-handle-size, 16px)) !important;
+  margin-right: calc(-1 * var(--table-drag-handle-size, 16px)) !important;
+  padding: var(--table-drag-handle-size, 16px) !important;
+  border: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-table-widget .table-wrapper {
+  position: relative !important;
+  display: block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: none !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: visible !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-btn,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-btn {
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  z-index: 4 !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-row-drag-handle,
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-drag-handle {
+  z-index: 5 !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget .table-col-drag-handle {
+  inset-inline-start: 0 !important;
+}
+
+/* 阅读视图滚动容器 */
+.markdown-preview-view .markdown-preview-section div:not(.callout-content):not(.markdown-preview-sizer):not(.tp-sticky-anchor):not(.tp-sticky-clip):not(.tp-sticky-track):has(> table),
+.markdown-preview-view .markdown-preview-section .el-table {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+/* =========================================================
+   3. 集成列表缩进表格（.tp-nested-table）
+   ========================================================= */
+.markdown-source-view.mod-cm6 .cm-content > .cm-line.tp-hidden-table-line {
+  display: none !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .cm-indent):has(> .tp-nested-table) {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start !important;
+  max-width: 100% !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .tp-nested-table):not(:has(> .cm-indent)) {
+  white-space: pre !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table {
+  position: relative !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 2px 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  vertical-align: top !important;
+  overflow: visible !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line:has(> .cm-indent) > .tp-nested-table {
+  display: block !important;
+  flex: 0 1000 auto !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table > .tp-viewport {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table > .tp-viewport > .el-table,
+.markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table > .tp-viewport > div:not(.tp-sticky-anchor):has(> table) {
+  display: block !important;
+  width: fit-content !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+}
+
+.tp-nested-table.tp-render-error > .tp-viewport > pre {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+/* 列表缩进表格右上角悬浮快捷操作栏（+ 行 / + 列 / 源码，右键单元格可触发完整菜单） */
+.markdown-source-view.mod-cm6 .cm-line > .tp-nested-table > .tp-nested-toolbar {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 6px;
+  background-color: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s ease;
+}
+
+.markdown-source-view.mod-cm6 .cm-line > .tp-nested-table:hover > .tp-nested-toolbar,
+.markdown-source-view.mod-cm6 .cm-line > .tp-nested-table:focus-within > .tp-nested-toolbar {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.markdown-source-view.mod-cm6 .cm-line > .tp-nested-table > .tp-nested-toolbar > .tp-nested-tool-btn {
+  padding: 2px 7px;
+  height: auto;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.4;
+  border-radius: 4px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  box-shadow: none;
+  cursor: pointer;
+}
+
+.markdown-source-view.mod-cm6 .cm-line > .tp-nested-table > .tp-nested-toolbar > .tp-nested-tool-btn:hover {
+  background-color: var(--interactive-accent);
+  color: var(--text-on-accent, #ffffff);
+}
+
+/* =========================================================
+   4. 空行视觉隐藏（源码保持不变）
+   ========================================================= */
+body.tp-hide-nested-gap .markdown-source-view.mod-cm6 .cm-content > .cm-line:not(.cm-active):has(> br:only-child):has(+ .cm-line > .tp-nested-table) {
+  display: none !important;
+}
+
+body.tp-hide-nested-gap .markdown-preview-view li > p:has(+ .el-table),
+body.tp-hide-nested-gap .markdown-preview-view li > p:has(+ div:not(.callout-content) > table),
+body.tp-hide-nested-gap .markdown-preview-view li > p:has(+ table),
+body.tp-hide-nested-gap .markdown-preview-view li > .el-p:has(+ .el-table),
+body.tp-hide-nested-gap .markdown-preview-view li > .el-p:has(+ .el-table) > p {
+  margin-bottom: 4px !important;
+}
+
+body.tp-hide-general-gap .markdown-source-view.mod-cm6 .cm-content > .cm-line:not(.cm-active):has(> br:only-child):has(+ .cm-table-widget),
+body.tp-hide-general-gap .markdown-source-view.mod-cm6 .cm-content > .cm-table-widget + .cm-line:not(.cm-active):has(> br:only-child) {
+  display: none !important;
+}
+
+body.tp-hide-general-gap .markdown-source-view.mod-cm6 .cm-content > .cm-table-widget {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-table,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > div:not(.callout-content):not(.markdown-preview-sizer):has(> table) {
+  margin-top: 6px !important;
+  margin-bottom: 6px !important;
+}
+
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-p:has(+ .el-table) > p,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > p:has(+ .el-table),
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-ul:has(+ .el-table) > ul,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > ul:has(+ .el-table),
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-ol:has(+ .el-table) > ol,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > ol:has(+ .el-table) {
+  margin-bottom: 6px !important;
+}
+
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-table + .el-p > p,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-table + p,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-table + .el-ul > ul,
+body.tp-hide-general-gap .markdown-preview-view .markdown-preview-section > .el-table + ul {
+  margin-top: 6px !important;
+}
+
+/* =========================================================
+   5. <table> 本体宽度与单线网格重建（保持原生 th position: static）
+   ========================================================= */
+.markdown-source-view.mod-cm6 .cm-content > .cm-table-widget table,
+.markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table table,
+.markdown-preview-view .markdown-preview-section div:not(.callout-content):not(.markdown-preview-sizer):not(.tp-sticky-anchor):not(.tp-sticky-clip):not(.tp-sticky-track):has(> table) > table,
+.markdown-preview-view .markdown-preview-section .el-table > table,
+.markdown-preview-view .markdown-preview-section li > table,
+.tp-sticky-table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  border: none !important;
+  table-layout: auto !important;
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: calc(var(--tp-table-max-width, var(--tp-max-width, 140)) * 0.01 * var(--tp-ref-width, 700px)) !important;
+  margin: 0 !important;
+}
+
+.tp-override-width-auto table {
+  max-width: none !important;
+}
+
+.tp-sticky-table {
+  max-width: none !important;
+  table-layout: fixed !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget table th,
+.markdown-source-view.mod-cm6 .cm-table-widget table td,
+.markdown-source-view.mod-cm6 .tp-nested-table table th,
+.markdown-source-view.mod-cm6 .tp-nested-table table td,
+.markdown-preview-view table th,
+.markdown-preview-view table td,
+.tp-sticky-table th {
+  box-sizing: border-box !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: var(--table-border-width, 1px) solid var(--table-border-color) !important;
+  border-bottom: var(--table-border-width, 1px) solid var(--table-border-color) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget table th:first-child,
+.markdown-source-view.mod-cm6 .cm-table-widget table td:first-child,
+.markdown-source-view.mod-cm6 .tp-nested-table table th:first-child,
+.markdown-source-view.mod-cm6 .tp-nested-table table td:first-child,
+.markdown-preview-view table th:first-child,
+.markdown-preview-view table td:first-child,
+.tp-sticky-table th:first-child {
+  border-left: var(--table-border-width, 1px) solid var(--table-border-color) !important;
+}
+
+.markdown-source-view.mod-cm6 .cm-table-widget table > thead > tr:first-child > th,
+.markdown-source-view.mod-cm6 .cm-table-widget table > tbody:first-child > tr:first-child > td,
+.markdown-source-view.mod-cm6 .tp-nested-table table > thead > tr:first-child > th,
+.markdown-source-view.mod-cm6 .tp-nested-table table > tbody:first-child > tr:first-child > td,
+.markdown-preview-view table > thead > tr:first-child > th,
+.markdown-preview-view table > tbody:first-child > tr:first-child > td,
+.tp-sticky-table > thead > tr:first-child > th {
+  border-top: var(--table-border-width, 1px) solid var(--table-border-color) !important;
+}
+
+/* =========================================================
+   6. 高度限制与统一双向滚动（支持单表覆盖 <!-- table: height=... -->）
+   ========================================================= */
+body.tp-height-limit .markdown-source-view.mod-cm6 .cm-content > .cm-table-widget,
+.markdown-source-view.mod-cm6 .cm-content > .cm-table-widget.tp-override-height-on {
+  max-height: calc(var(--tp-table-max-height, var(--tp-max-height, 60vh)) + 2 * var(--table-drag-handle-size, 16px)) !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+
+body.tp-height-limit .markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table > .tp-viewport,
+body.tp-height-limit .markdown-preview-view .markdown-preview-section div:not(.callout-content):not(.markdown-preview-sizer):not(.tp-sticky-anchor):not(.tp-sticky-clip):not(.tp-sticky-track):has(> table),
+body.tp-height-limit .markdown-preview-view .markdown-preview-section .el-table,
+.markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table > .tp-viewport.tp-override-height-on,
+.markdown-preview-view .markdown-preview-section div.tp-override-height-on:not(.callout-content):not(.markdown-preview-sizer):not(.tp-sticky-anchor):not(.tp-sticky-clip):not(.tp-sticky-track):has(> table),
+.markdown-preview-view .markdown-preview-section .el-table.tp-override-height-on {
+  max-height: var(--tp-table-max-height, var(--tp-max-height, 60vh)) !important;
+  overflow-x: auto !important;
+  overflow-y: auto !important;
+}
+
+body.tp-height-limit .markdown-source-view.mod-cm6 .cm-content > .cm-table-widget.tp-override-height-off,
+body.tp-height-limit .markdown-source-view.mod-cm6 .cm-content > .cm-line > .tp-nested-table > .tp-viewport.tp-override-height-off,
+body.tp-height-limit .markdown-preview-view .markdown-preview-section div.tp-override-height-off:not(.callout-content):not(.markdown-preview-sizer):not(.tp-sticky-anchor):not(.tp-sticky-clip):not(.tp-sticky-track):has(> table),
+body.tp-height-limit .markdown-preview-view .markdown-preview-section .el-table.tp-override-height-off {
+  max-height: none !important;
+  overflow-y: hidden !important;
+}
+
+/* =========================================================
+   7. 同步克隆冻结表头镜像（零选区冲突）
+   ========================================================= */
+.tp-sticky-anchor {
+  display: none;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 6;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.tp-sticky-anchor.is-active {
+  display: block;
+}
+
+/* 针对有 16px 顶部手柄槽位的原生 .cm-table-widget，滚动冻结时顺手遮盖上方 16px 缝隙防止表体漏出 */
+.markdown-source-view.mod-cm6 .cm-table-widget > .tp-sticky-anchor.is-sticky::before {
+  content: "";
+  position: absolute;
+  left: var(--tp-mask-left, 0px);
+  width: var(--tp-mask-width, 100%);
+  bottom: 0;
+  height: var(--table-drag-handle-size, 16px);
+  background-color: var(--background-primary);
+  pointer-events: none;
+}
+
+.tp-sticky-clip {
+  display: none;
+  overflow: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.tp-sticky-anchor.is-sticky > .tp-sticky-clip {
+  display: block;
+}
+
+.tp-sticky-track {
+  width: max-content;
+  will-change: transform;
+}
+
+.tp-sticky-table th {
+  background-color: var(--background-primary) !important;
+  background-clip: border-box !important;
+}
+
+/* =========================================================
+   8. 自动强调首行（同步作用于原生表头与克隆镜像表头）
+   ========================================================= */
+body.tp-style-header .markdown-source-view.mod-cm6 .cm-table-widget:not(.tp-override-header-off) table > thead > tr > th,
+body.tp-style-header .markdown-source-view.mod-cm6 .tp-nested-table > .tp-viewport:not(.tp-override-header-off) table > thead > tr > th,
+body.tp-style-header .markdown-preview-view :not(.tp-override-header-off) > table > thead > tr > th,
+body.tp-style-header .tp-sticky-anchor:not(:is(.tp-override-header-off > .tp-sticky-anchor)) .tp-sticky-table > thead > tr > th,
+.tp-override-header-on table > thead > tr > th,
+.tp-override-header-on .tp-sticky-table > thead > tr > th {
+  background-color: var(--tp-header-bg, #1e2430) !important;
+  font-weight: 700 !important;
+  color: var(--text-normal) !important;
+  border-bottom: 2px solid color-mix(in srgb, var(--table-border-color) 60%, var(--text-normal)) !important;
+  box-shadow: none !important;
+}
+
+body.tp-style-header .markdown-source-view.mod-cm6 .cm-table-widget:not(.tp-override-header-off) table > thead > tr > th .cm-line,
+body.tp-style-header .tp-sticky-anchor:not(:is(.tp-override-header-off > .tp-sticky-anchor)) .tp-sticky-table > thead > tr > th .cm-line,
+.tp-override-header-on table > thead > tr > th .cm-line,
+.tp-override-header-on .tp-sticky-table > thead > tr > th .cm-line {
+  font-weight: 700 !important;
+  color: var(--text-normal) !important;
+}
+
+/* =========================================================
+   9. 隐藏单元格编辑聚焦红框
+   ========================================================= */
+body.tp-hide-outline .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper.is-selected,
+body.tp-hide-outline .markdown-source-view.mod-cm6 .cm-table-widget .table-cell-wrapper:focus-within,
+body.tp-hide-outline .markdown-source-view.mod-cm6 .cm-table-widget td.is-selected {
+  outline: none !important;
+  box-shadow: none !important;
+  border-color: var(--table-border-color) !important;
+}
+
+body.tp-hide-outline .markdown-source-view.mod-cm6 .cm-table-widget th.is-selected {
+  outline: none !important;
+  box-shadow: none !important;
+  border-top-color: var(--table-border-color) !important;
+  border-left-color: var(--table-border-color) !important;
+  border-right-color: var(--table-border-color) !important;
+}
+
+body.tp-hide-outline .markdown-source-view.mod-cm6 .cm-table-widget .cm-editor.cm-focused {
+  outline: none !important;
+}

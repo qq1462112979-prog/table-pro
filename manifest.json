@@ -1,0 +1,9 @@
+{
+  "id": "table-pro",
+  "name": "Table Pro",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Decoupled table layout, synced sticky headers without cell-selection glitches, and integrated list-indented table rendering.",
+  "author": "CustomTools",
+  "isDesktopOnly": false
+}
